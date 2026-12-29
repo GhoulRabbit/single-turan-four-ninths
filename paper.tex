@@ -4,7 +4,9 @@
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\hypersetup{pdftitle={A right neighborhood of 4∕9 in the closure of the single Turán spectrum},pdfauthor={Zirun Nie},pdflang={en}}
+\hypersetup{pdftitle={A right neighborhood of 4∕9 in the closure of the single Turán spectrum},
+ pdfauthor={Zirun Nie},pdflang={en},
+ pdfsubject={Version 1.1, 29 December 2026. Corrected proofs of shadow connectivity and the transfer theorem for marked cones.}}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -47,13 +49,14 @@
 \newcommand{\pa}{\partial}
 \newcommand{\rk}{\operatorname{rk}}
 \newcommand{\diam}{\operatorname{diam}}
+\hyphenation{OpenAI}
 \begin{document}
 \begin{center}
 {\fontsize{18bp}{22bp}\selectfont\bfseries
 A right neighborhood of 4∕9 in the closure of the single Turán spectrum\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 29 December 2026
+\vspace{3pt}Version 1.1, 29 December 2026
 \end{center}
 
 
@@ -97,8 +100,8 @@ an interval uses a five-part operation that moves the values away
 from \(4/9\). The endpoint itself is the density of
 \(\{123,124,125,345\}\) by Füredi, Pikhurko and
 Simonovits~\cite{FPS}. For arbitrary forbidden families, Li and
-Liu~\cite[Theorem 1.1(iii)]{LL} obtain the entire interval
-\([4/9,1]\). Here each approximant uses one finite forbidden
+Liu~\cite[Theorem 1.2(ii)]{LL} obtain the entire interval
+\([5/16,1]\). Here each approximant uses one finite forbidden
 3-graph. The closure is essential to the statement, since
 \(\Pi_3\) is countable.
 
@@ -124,10 +127,10 @@ has gaps at every scale.
 There are two obstructions to using this observation for single
 densities. First, inserted graphs interfere with the recognition of
 the apex in a product of forbidden graphs. We give a recognition
-theorem and a way to remove the factors one at a time. Combined with
-Pikhurko's finite pattern theorem~\cite{Pik}, this realizes each
-of the relevant finite cone values \emph{exactly} as a single
-density (Theorem~\ref{thm:exact}). Second, the inserted graphs must
+theorem and a way to remove the factors one at a time. Pair coverage
+provides a bounded obstruction to a homomorphism, allowing us to
+realize each of the relevant finite cone values \emph{exactly} as a
+single density (Theorem~\ref{thm:exact}). Second, the inserted graphs must
 permit the same removal of a factor while offering sufficiently
 many different values. We modify a chain of Davis~\cite{Davis}.
 A rule using repeated entries in each row handles the products,
@@ -163,11 +166,37 @@ Consequently \(w_v\le 1/3\), since edges through \(v\) contribute
 meets every edge of \(L_v\), since at weight \(b\le1/3\) its link
 contribution is at most \(2b(1-b)\le4/9\).
 
-We also use that \(H-v\) has connected shadow, where two vertices are
-adjacent in the shadow if some edge contains both. Indeed, if a
-component has mass \(m\le(1-w_v)/2\), the link probability at any of
-its vertices is at most \(m^2+2mw_v\le 1/3\). The last bound follows
-by maximizing \((1-b)(1+3b)/4\) on \([0,1/3]\).
+The shadow of \(H-v\) is connected for
+every \(v\). Two vertices are adjacent in the shadow if an edge
+contains both. If the shadow is disconnected, partition \(V(H)\setminus\{v\}\) into
+two nonempty unions \(A_1,A_2\) of components. Every pair across
+this partition has \(v\) as its unique completion by pair coverage.
+
+Write \(b=w_v\), \(s=1-b\), and let \(m_i\) be the mass of \(A_i\).
+With the original weights, let \(P_i\) be the probability that
+three draws form an edge inside \(A_i\). Let \(U_i\) be the
+probability that two draws both lie in \(A_i\) and fail to form
+an edge of \(L_v\), including repeated draws. The probability of
+an ordered pair in \(L_v\) with first vertex in \(A_i\) is
+\(m_i s-U_i\), since all cross pairs lie in \(L_v\).
+Summing the link probabilities over \(A_i\) with the vertex weights
+therefore gives
+\[
+ m_i d=P_i+2b(m_i s-U_i).
+\]
+In particular \(P_i-2bU_i=m_i(d-2bs)>0\), since
+\(2b(1-b)\le4/9<d\) for \(b\le1/3\).
+
+Keep \(b\) fixed and multiply the weights on \(A_1,A_2\) by
+\(u_1=1+t/m_1\) and \(u_2=1-t/m_2\), respectively. For small
+\(t\) of either sign this gives a probability weighting with
+edge probability
+\[
+ \sum_{i=1}^2 P_i u_i^3+
+  3b\left(s^2-\sum_{i=1}^2 U_i u_i^2\right).
+\]
+Its second derivative at zero is
+\(6\sum_{i=1}^2(P_i-bU_i)/m_i^2>0\), contrary to optimality.
 
 Put \(J=\{012,013,023\}\), with root \(0\). A vertex \(v\) is
 called a large root if a component of \(L_v\) has mass greater than
@@ -533,37 +562,41 @@ If \(C\) is a marked cone as above and \(\lambda(C)>4/9\), then
 \end{theorem}
 
 \begin{proof}
-Put \(d=\lambda(C)\). First pass to a minimal optimal support in
-\(C\), keeping the same notation. To see that the apex survives, write
-\(s_j\) for the block masses and put \(S=\sum s_j^3\). The base
-contributes at most \((1-S)\pi(J)+4S/9\) at total mass one, by the
-substitution argument above. Empty blocks can be discarded. Admissibility passes
-to the remaining induced graphs by definition.
+Put \(d=\lambda(C)\), \(h=|V(C)|\), and
+\(b=h+1+\binom{h+1}{2}\). Since \(C\) is finite and simple,
+\(d<1\), so large complete 3-graphs have value above \(d\).
+For each finite \(G\) with
+\(\lambda(G)>d\), choose a minimal support \(H\) in \(G\)
+with \(\lambda(H)=\lambda(G)\).
+We first find an induced subgraph \(W\) of \(H\) of order at most
+\(b\) that does not map to \(C\). If \(|V(H)|\le h\), take \(W=H\)
+and use \(\lambda(H)>d\). Otherwise choose \(h+1\) vertices in
+\(H\) and, for each pair among them, include one vertex completing
+that pair to an edge. Take \(W\) to be the subgraph induced by
+the resulting set. Any homomorphism from \(W\) to a simple
+3-graph is injective on the \(h+1\) chosen vertices, so
+\(W\nrightarrow C\).
 
-For a minimal support \(C\), Pikhurko's finite pattern
-theorem~\cite[Theorem 3, equations (5)--(6) and Section 3.4]{Pik}
-applied to the simple pattern \(C\) without recursion gives a
-constant \(m_0\) such that every graph \(G\) with \(\lambda(G)>d\)
-contains a subgraph on at most \(m_0\) vertices not mapping to \(C\).
-Indeed, every sufficiently large blow-up of \(G\) with proportions
-close enough to optimal has density above the extremal threshold for
-the finite family of graphs not embeddable into a blow-up of \(C\).
-Project the resulting obstruction back to \(G\), keeping its image.
+We also need a bounded subgraph in \(\HH\). Take
+\(m=\lceil 3d/(d-4/9)\rceil\) independent draws from an optimal
+weighting of \(H\). Make a triple of sample positions an edge if
+the three sampled vertices form an edge. The expected edge
+probability for uniform weights on the positions is
+\[
+ \lambda(H)\frac{(m-1)(m-2)}{m^2}>d(1-3/m)\ge4/9.
+\]
+Choose a sample with edge probability above \(4/9\). Pushing
+the uniform weights forward to its image and taking a minimal
+optimal support there gives \(K\in\HH\) of order at most \(m\).
 
-For each \(G\) of value above \(d\), replace \(G\) by a minimal
-support \(H\subseteq G\). Take the bounded obstruction \(W\)
-just obtained in \(H\). Include also a bounded set supporting a
-member \(K\) of \(\HH\). To obtain it, draw \(m\) independent
-vertices at the optimal weights, with \(m\) fixed so large that
-\(d(m-1)(m-2)/m^2>4/9\). The expected value at uniform weights on
-the sample positions exceeds \(4/9\). Push a good weighting to its
-image and take a minimal support there. In addition, for each vertex
-\(w\) of \(W\), include the ends of at most three pairs of \(L_w\)
-with no common vertex. One pair and a pair missing each of its ends
-suffice. Call the union \(S\). Retain the induced graph on \(S\)
-and add a witness to every uncovered pair of \(S\) from \(H\).
-The resulting subgraph \(G'\) has bounded order depending only on
-\(C,d\).
+For each \(w\in V(W)\), choose a pair of \(L_w\) and, for each
+end of that pair, a further pair of \(L_w\) missing that end.
+These at most three pairs have no common vertex. Let \(S\)
+consist of \(V(W)\), \(V(K)\) and the ends of all these pairs.
+Retain \(H[S]\) and, for every pair in \(S\) uncovered in \(H[S]\),
+add a vertex of \(H\) completing it and the corresponding edge.
+The resulting graph \(G'\) has order at most
+\(s_0+\binom{s_0}{2}\), where \(s_0=m+7b\).
 
 Take one representative, with the indicated sets, of each of the
 finitely many isomorphism types so obtained, and let \(F\) be their
@@ -581,12 +614,18 @@ one, using as \(P\) the indicated fiber in the remaining product.
 It meets each edge at most once, and adding isolated labels preserves
 the three conditions. The final map on \(S_1\) takes at most one
 vertex to the apex. Every vertex of \(W_1\) off the apex lies in an
-edge avoiding it by the three chosen pairs, so its image cannot be
+edge avoiding it by the choice of its link pairs, so its image cannot be
 a new isolated label. Thus \(W_1\) maps into \(C\), a contradiction.
 
-Since \(F\) does not map to \(C\), the blow-ups of \(C\) give
-\(\pi(F)\ge d\). Conversely any \(F\)-free graph has value at most
-\(d\), so uniform weights give \(\pi(F)\le d\) in the limit.
+Every factor contains an edge of its \(K_i\), so \(F\) has an edge.
+The projections above are homomorphisms and need not be injective.
+We use the homomorphism formula~\cite[Lemma 2.1, (2.1)]{CL},
+\[
+ \pi(F)=\sup\{\lambda(G):G\text{ is finite and }F\nrightarrow G\}.
+\]
+The graph \(C\) belongs to this class, while every graph of value
+greater than \(d\) receives a homomorphism from \(F\). Hence
+\(\pi(F)=d\).
 \end{proof}
 
 \section{Chains with a choice of distinguished vertex}
@@ -1416,13 +1455,25 @@ The remaining two checks on every retained square are
 The formulas in the proof of Lemma~\ref{lem:control} give the
 claimed bounds directly.
 
+\Needspace{12\baselineskip}
+\section*{Changes in version 1.1}
+In Section~2 a second variation accounts for edges through \(v\)
+between components of the shadow of \(H-v\), omitted in the
+original estimate. In Theorem~\ref{thm:exact} we construct a
+bounded obstruction by completing pairs. We use the homomorphism
+formula for the upper bound because product projections can
+identify vertices. Section~1 updates the interval for arbitrary
+forbidden families. All theorem statements and finite checks
+are unchanged.
+
 \section*{Acknowledgment}
 I asked that the research give priority to explicit open questions
 with a record of successive advances and pursue a complete answer
 where possible. Astra, an AI assistant from OpenAI, selected the
 questions of Chen and Liu, developed the marked cones, the product
 argument and the chain construction, carried out the proofs and
-rational checks, and drafted the manuscript.
+rational checks, and drafted the manuscript. Astra also found
+and corrected the two gaps in the first version.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{0pt}\setlength{\parsep}{6bp}
@@ -1435,7 +1486,8 @@ A note on the random greedy triangle-packing algorithm,
 \bibitem{CL}
 W. Chen and X. Liu, Intervals in the closure of the
 single-hypergraph Turán spectrum,
-\href{https://github.com/xliu2022/single-spectrum-lean}{manuscript and formalization},
+\href{https://xliu2022.github.io/Unpolished_Manuscripts/Intervals\%20in\%20the\%20closure\%20of\%20the\%20single-hypergraph\%20Turan\%20spectrum.pdf}{manuscript}
+and \href{https://github.com/xliu2022/single-spectrum-lean}{formalization},
 21 October 2026.
 
 \bibitem{Davis}
@@ -1456,15 +1508,10 @@ D. Greenwell and L. Lovász, Applications of product colouring,
 
 \bibitem{LL}
 H. Li and X. Liu, On possible Turán densities under general
-uniformity conditions, \arxiv{2610.07049v2}.
+uniformity conditions, \arxiv{2610.07049v3}.
 
 \bibitem{LM}
 X. Liu and D. Mubayi, The number \(4/9\) is a non-jump for
 3-graphs, \arxiv{2605.13567v1}.
-
-\bibitem{Pik}
-O. Pikhurko, On possible Turán densities,
-\emph{Israel J. Math.} \textbf{201} (2014), 415--454,
-\arxiv{1204.4423v3}.
 \end{thebibliography}
 \end{document}
