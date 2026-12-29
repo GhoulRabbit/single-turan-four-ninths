@@ -1,0 +1,1470 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={A right neighborhood of 4∕9 in the closure of the single Turán spectrum},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\co}{\delta_{\mathrm{co}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Sh}{\partial}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lam}{\lambda}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\clo}{\overline{\Pi_3}}
+\newcommand{\ed}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pa}{\partial}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+A right neighborhood of 4∕9 in the closure of the single Turán spectrum\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 29 December 2026
+\end{center}
+
+
+\noindent\textbf{Abstract.}
+We answer both questions of Wanfang Chen and Xizhi Liu about the
+single-hypergraph Turán spectrum immediately above \(4/9\). Its
+closure for triples contains \([4/9,4/9+\varepsilon]\) for some
+\(\varepsilon>0\). We prove an exact transfer theorem for cones
+with graphs inserted at selected vertices of the base. The inserted
+graphs may themselves contain copies of the three-edge graph on four
+vertices, which had served to identify the apex. We recover it using
+two large link components and a closure argument in products.
+Chains with a binary choice of distinguished vertex give a compact
+set of internal values with uniform control of successive gaps.
+Many disjoint matching links then allow these values to fill the
+spaces between successive edge deletions. The proof includes finite
+rational checks of the chain estimates.
+
+\section{The interval at 4/9}
+
+For a finite 3-uniform hypergraph \(F\) with an edge, write
+\(\pi(F)=\lim_{n\to\infty}\operatorname{ex}(n,F)/\binom n3\),
+where \(\operatorname{ex}(n,F)\) is the largest size of an
+\(F\)-free 3-graph on \(n\) vertices. Let \(\Pi_3\) consist of
+these densities and write \(\clo\) for its closure.
+
+\begin{theorem}\label{thm:main}
+There is an \(\varepsilon>0\) such that
+\[
+ [4/9,4/9+\varepsilon]\subseteq\clo .
+\]
+In particular \(\clo\cap(4/9,4/9+\delta)\) has Hausdorff dimension
+one and positive Lebesgue measure for every \(\delta>0\).
+\end{theorem}
+
+Chen and Liu~\cite[Section 8, p.~22]{CL} asked whether the
+dimension in this theorem is positive and, more strongly, whether
+there is such an interval. Their Theorem 1.4 gives a sequence of
+single densities \(4/9+1/(9n)+O(n^{-3})\). Their construction of
+an interval uses a five-part operation that moves the values away
+from \(4/9\). The endpoint itself is the density of
+\(\{123,124,125,345\}\) by Füredi, Pikhurko and
+Simonovits~\cite{FPS}. For arbitrary forbidden families, Li and
+Liu~\cite[Theorem 1.1(iii)]{LL} obtain the entire interval
+\([4/9,1]\). Here each approximant uses one finite forbidden
+3-graph. The closure is essential to the statement, since
+\(\Pi_3\) is countable.
+
+The starting point is the cone of Liu and Mubayi~\cite{LM}. A
+single apex is joined to all distinct pairs of a locally sparse
+base, whose edges raise the density slightly above \(4/9\).
+In the construction of Chen and Liu each base vertex at an optimum
+has mass \(O(1/n)\), so deleting a triple moves the value by
+\(O(n^{-3})\). This still gives a discrete set at each fixed \(n\).
+Increasing \(n\) to obtain finer spacing also moves the whole
+construction closer to the endpoint.
+
+We keep \(n\) fixed while gaining precision. At a marked base vertex
+of mass \(x\), insert a graph of internal value \(\theta\), keeping
+the old adjacencies constant across the block. This adds
+\(\theta x^3\) to the polynomial being maximized. We show that
+a growing number of marked vertices can all be kept at mass
+\(\Theta(1/n)\), even as the internal graphs vary. Their joint
+range then exceeds the cost of one deletion. The argument uses a
+nested set of choices for \(\theta\), and works even if that set
+has gaps at every scale.
+
+There are two obstructions to using this observation for single
+densities. First, inserted graphs interfere with the recognition of
+the apex in a product of forbidden graphs. We give a recognition
+theorem and a way to remove the factors one at a time. Combined with
+Pikhurko's finite pattern theorem~\cite{Pik}, this realizes each
+of the relevant finite cone values \emph{exactly} as a single
+density (Theorem~\ref{thm:exact}). Second, the inserted graphs must
+permit the same removal of a factor while offering sufficiently
+many different values. We modify a chain of Davis~\cite{Davis}.
+A rule using repeated entries in each row handles the products,
+and a contraction estimate controls the range of values available
+after any prescribed initial sequence of choices.
+
+\section{Two large link components}
+
+We first prove the structural fact that will locate the apex in a product.
+All graphs in the proof are finite, except for explicitly specified
+limits. A 3-graph is simple. We write \(abc\) for an unordered edge.
+For a probability weighting \(w\) write
+\[
+ p_H(w)=6\sum_{abc\in H}w_aw_bw_c,\qquad
+ \lambda(H)=\max_w p_H(w).
+\]
+Thus \(p_H(w)\) is the probability of an edge on three independent
+draws. We call \(H\) a minimal support if deleting any vertex lowers
+\(\lambda(H)\). Write \(\HH\) for the class of minimal supports with
+\(\lambda(H)>4/9\). Every 3-graph of value above \(4/9\) contains
+an induced member of \(\HH\) of the same value.
+
+Fix \(H\in\HH\), an optimal weighting, and \(d=\lambda(H)\).
+All weights are positive. Every pair is in an edge, since otherwise
+placing its total weight at one endpoint can only help for a suitable
+choice of endpoint. We call this property pair coverage. For every
+vertex \(v\), the probability that two draws form an edge of its link
+\(L_v=\{ij:vij\in H\}\) equals \(d\). Indeed the partial derivatives
+are equal at the optimum and their weighted sum is \(3d\).
+Consequently \(w_v\le 1/3\), since edges through \(v\) contribute
+\(3w_vd\). The support has at least five vertices, by the value
+\(3/8\) of the complete 3-graph on four vertices. No one vertex
+meets every edge of \(L_v\), since at weight \(b\le1/3\) its link
+contribution is at most \(2b(1-b)\le4/9\).
+
+We also use that \(H-v\) has connected shadow, where two vertices are
+adjacent in the shadow if some edge contains both. Indeed, if a
+component has mass \(m\le(1-w_v)/2\), the link probability at any of
+its vertices is at most \(m^2+2mw_v\le 1/3\). The last bound follows
+by maximizing \((1-b)(1+3b)/4\) on \([0,1/3]\).
+
+Put \(J=\{012,013,023\}\), with root \(0\). A vertex \(v\) is
+called a large root if a component of \(L_v\) has mass greater than
+\(2/5\) and contains a triangle. The mass threshold concerns the
+whole component of the triangle.
+
+\begin{lemma}\label{lem:roots}
+Every \(H\in\HH\) has two distinct large roots.
+\end{lemma}
+
+\begin{proof}
+Suppose that all large roots belong to \(\{a\}\), and put \(b=w_a\),
+\(s=1-b\). At \(v\ne a\), every component containing a triangle has
+mass less than \(1/10\). Indeed, if one has mass \(u\in[1/10,2/5]\),
+the link probability is at most
+\[
+ u^2+(1-u)\max\{(1-u)/2,\,2/5\}<4/9.
+\]
+Here each other component of mass \(z\) contributes at most \(z^2/2\)
+if triangle-free, by the weighted Mantel bound, and at most \(2z/5\)
+otherwise. The strict inequality follows by convexity for each of
+the two quadratic bounds.
+
+In fact the sum \(u_*\) of the masses of all components containing a
+triangle at \(v\ne a\) is less than \(1/15\). The preceding estimate
+gives \(d\le u_*/10+(1-u_*)^2/2\), and the right side is below \(4/9\)
+on \([1/15,1]\).
+
+Write \(Q=H-a\) and let \(q\) be its edge probability with the weights
+outside \(a\) divided by \(s\). We claim \(q<17/50\).
+For a pair \(ij\) in \(Q\) let \(c_{ij}\) be the normalized mass of
+its neighborhood, taking \(c_{ii}=0\). On an edge \(ijk\) the three
+neighborhoods either are disjoint or give a copy of \(J\) containing
+the edge. In the latter case take its root, say \(i\).
+The neighborhoods of \(ij,ik\) are in the triangle component of
+\(L_i\) containing \(j,k\). Their normalized masses are each at most
+\(1/(15s)\), and \(c_{jk}\le1\). An exceptional edge of the latter
+kind has probability at most \(3/(15s)^2\) on three draws, by choosing
+the position of the root and bounding the probability of both other
+draws in the union of its triangle components. Therefore
+\[
+ 3q^2\le3\EE c_{ij}^2
+ =\EE\big[\one_{ijk\in Q}(c_{ij}+c_{ik}+c_{jk})\big]
+ \le q+\frac{6}{(15s)^3}\le q+\frac{6}{1000},
+\]
+which gives the claim. Now \(s^3q=(1-3b)d\). If \(0\le b\le1/10\),
+then \((1-3b)/(1-b)^3\ge 700/729\), a contradiction. Hence \(b>1/10\).
+
+Let \(G=L_a\) and let \(g\) be its edge probability on the normalized
+weights. Each triple of \(Q\) contains at most one pair of \(G\).
+Two such pairs with common end \(v\) would put \(a\) in a triangle
+component of \(L_v\). We use a four-position count as in
+Chen and Liu~\cite[Lemma 3.2]{CL}, allowing exceptional copies of \(J\).
+On four independent draws, record the graph and 3-graph induced on
+the positions by \(G,Q\), respectively. If there are \(0,1,2\) triples
+then there are at most \(6,4,3\) pairs, respectively. With three or
+four triples there are at most three pairs, since with three triples
+all three pairs through their common vertex are excluded by the
+triangle component bound. More precisely, in the link of the common
+vertex the three other positions form a triangle, so no pair from the
+common vertex to them belongs to \(G\). These positions are distinct
+as vertices since \(J\) is pair-covered. Thus twice the number of
+pairs plus three times the number of triples is at most \(12\) except
+on an event of probability at most \(4/(15s)^3\), on which \(18\)
+suffices. Taking expectations gives
+\(g+q\le1+2/(15s)^3\).
+
+Finally
+\[
+ d=3bs^2 g+s^3 q
+ \le 3bs^2+s^2(4s-3)q+\frac{6b}{15^3s}.
+\]
+For \(s\ge3/4\) this is at most
+\[
+ \max_{0\le z\le1}\big((3-3q_0)z^2-(3-4q_0)z^3\big)+3/15^3<4/9
+\]
+with \(q_0=17/50\).
+For \(7/10\le s<3/4\) the bound is at most
+\(441/1000+3/15^3<4/9\). In the remaining range, the probability of
+the exceptional event is also at most \(4q/(15s)\). For each root
+position require a specified triple through it to be an edge and
+the remaining draw to be in its triangle components. Hence
+\(g+q\le1+2q/(15s)\) and
+\[
+ d\le 3bs^2+s^2 q\big(4s-3+2b/(5s)\big)\le 3bs^2\le4/9,
+\]
+as \(b/s\le1/2\). This proves the lemma.
+\end{proof}
+
+Call a set closed if it contains every completion of each of its
+pairs. A proper nonempty closed set of mass \(m\) has
+\begin{equation}\label{eq:closed}
+ d\le m^2d+(1-m)^2,\qquad m\le(1-d)/(1+d)<5/13.
+\end{equation}
+To see this, average the link probabilities at its vertices with the
+conditional weights there. The internal contribution is at most \(m^2d\)
+by optimality, and no link pair has just one end in the set.
+
+For sets \(U,W\), let \(N(U,W)\) consist of the completions of pairs
+with one end in \(U\) and the other in \(W\).
+Take a large root \(v\) and a triangle \(K\) in the component in its
+definition. The closure of \(K\) contains \(v\), then the whole
+component, so is all of \(H\) by~\eqref{eq:closed}. We will also
+need to propagate the triangle and its root separately.
+
+\begin{lemma}\label{lem:two}
+Starting with \(D=K\), \(R=\{v\}\), iterate the simultaneous updates
+\[
+ R\gets N(D,D),\qquad D\gets N(D,R).
+\]
+The sets grow to a fixed pair, and the final \(R\) contains an edge.
+\end{lemma}
+
+\begin{proof}
+The initial sets are contained in their respective successors, so
+monotonicity proves the first assertion. At the fixed pair \(D\)
+contains the entire chosen link component. If \(D,R\) meet, they
+coincide. Indeed, take \(u\) in the intersection and complete a pair
+from \(u\) to a second member of \(D\). Its completion belongs to
+both sets, so the second member belongs to \(R\). For a second member
+of \(R\) the completion belongs to \(D\), whence the member belongs
+to \(D\). Thus \(D=R\) is closed and is the whole vertex set.
+
+Otherwise write \(\ell,r,n\) for the masses of \(D,R\) and the
+remaining set. Then \(n<3/5\). By the two closure rules, every link pair at a vertex of \(D\)
+that touches \(D\cup R\) goes between \(D\) and \(R\).
+All other pairs have both ends in the remaining set.
+Consequently
+\[
+ 4/9<d\le2\ell r+n^2\le (1-n)^2/2+n^2,
+\]
+forcing \(n<1/10\). If \(R\) contains no edge, the link bound there
+is \(d\le\ell^2+2rn+n^2\). Combining it with twice the preceding
+bound yields
+\[
+ 3d\le\ell^2+4\ell r+2rn+3n^2
+ \le\tfrac43(1-n)^2+2(1-n)n+3n^2\le4/3,
+\]
+a contradiction.
+\end{proof}
+
+\section{Products and marked cones}
+
+A homomorphism sends edges to edges. The product \(\prod_i H_i\)
+has vertex set \(\prod_i V(H_i)\), with an edge precisely when each
+coordinate projects to an edge. Call a finite 3-graph \(T\) admissible
+for the following argument if it and every nonempty induced
+subgraph satisfy the following condition, written for \(T\):
+\begin{equation}\label{eq:adm}
+ \lambda(T)\le4/9,\qquad
+ X\times H\longrightarrow T\quad\Longrightarrow\quad X\longrightarrow T
+ \quad(H\in\HH,\ X\text{ any finite 3-graph}).
+\end{equation}
+Here arrows denote homomorphisms. There is no restriction on the
+order of \(X\).
+
+Let \(Q\) be a 3-graph with a set \(M\) of marked vertices.
+We impose the following conditions.
+\begin{enumerate}
+\item Every pair belongs to at most two edges. Each edge meeting
+\(M\) has just one marked vertex and all three of its pairs have
+codegree one.
+\item Every \(s\)-set with \(2\le s\le12\) spans at most \(s-2\)
+edges.
+\item If an \(s\)-set with \(s\le9\) contains a mark and spans an
+edge disjoint from \(M\), it spans at most \(s-3\) edges.
+\end{enumerate}
+An unmarked vertex is called ordinary. Replace each \(i\in M\)
+by a nonempty admissible 3-graph \(T_i\) and each ordinary vertex by
+one point. We call these blocks, with labels in \(V(Q)\). Keep all
+internal edges and all triples projecting to edges of \(Q\). Add a
+vertex \(o\), the apex, joined to every pair in different blocks.
+Denote the graph by \(C\), and its subgraph off the apex by the base.
+In particular two points of one marked block are never joined to the
+apex as a pair. A copy of \(J\) in the base is inside one marked
+block. Indeed, an internal edge propagates to the other edges along
+shared pairs, and \(J\) cannot project to \(Q\) by condition 2.
+
+\begin{lemma}\label{lem:apex}
+Suppose there is a homomorphism from \(\prod_{i=1}^m H_i\) to \(C\),
+where every \(H_i\in\HH\). The preimage \(Z\) of \(o\) contains a full coordinate slice of
+a box with three entries per coordinate and is contained in the
+corresponding global fiber \(\{u:u_i=v\}\).
+\end{lemma}
+
+\begin{proof}
+Any two members of \(Z\) agree somewhere, by pair coverage. Suppose
+there is no full slice as in the statement.
+Take three distinct entries per coordinate and their product box.
+On this box join tuples differing in every coordinate, forming the
+connected graph \(K_3^{\times m}\). If every triangle meets \(Z\),
+then \(Z\) contains \(3^{m-1}\) points of the box, by partitioning it
+into triangles using simultaneous cyclic shifts. It contains exactly
+that many by independence. The maximum independent set theorem of
+Greenwell and Lovász~\cite{GL} makes these points a coordinate fiber
+in the box. A point of \(Z\) outside the corresponding global fiber
+would differ everywhere from a suitable point in this local fiber,
+which is impossible. Thus a full slice would prove the entire
+assertion. Under our supposition every box has a triangle missing
+\(Z\).
+
+Choose large roots \(v_i\) with \(v=(v_i)\notin Z\). This is possible
+by Lemma~\ref{lem:roots}, using two tuples differing everywhere.
+Take triangles \(K_i\) as in Lemma~\ref{lem:two}. In the box
+\(\prod_i K_i\) a triangle missing \(Z\), together with \(v\), gives
+a copy of \(J\) in the base. Its images lie in one marked block \(A\).
+Write \(U\) for the preimage of this block. Any edge with two points
+in \(U\) has its third point there. Since \(v\in U\), propagation
+along the connected box graph puts the whole box in \(U\). Applying
+the simultaneous updates in each coordinate gives
+\[
+ \prod_i D_i\subseteq U,\qquad \prod_i R_i\subseteq U
+\]
+at every step. Indeed witnesses for the two input positions can be
+chosen independently per coordinate. At the fixed pair take an edge
+\(e_i\) in each \(R_i\).
+
+Fix \(i\) and take a new box with \(K_i\) in coordinate \(i\) and
+the three points of \(e_j\) in every other coordinate. Two points
+differing everywhere have a completion in \(U\), using \(v_i\) and
+the remaining point of each \(e_j\). If the box meets \(U\), it
+therefore lies in \(U\). If it misses \(U\), take a triangle in the
+box avoiding \(Z\). The three images have distinct labels, since
+each pair is completed by a point of \(A\). Each of the three pairs
+of labels belongs to the link of the label of \(A\) in \(Q\).
+This link is a matching by condition 1, a contradiction.
+
+The closure of \(K_i\) is all of \(H_i\), so we obtain
+\[
+ V(H_i)\times\prod_{j\ne i}e_j\ \subseteq U
+\]
+with coordinates understood in their original order. During the
+closure, any desired entry of another edge can be supplied by
+completing its other two points. Now combine two such boxes by taking
+all possible completions, one input in each box. This frees the
+union of their free coordinates, because
+\(N(V(H_j),e_j)=V(H_j)\) by pair coverage, and
+\(N(e_j,e_j)\supseteq e_j\). Thus the whole product maps into \(A\).
+Applying~\eqref{eq:adm} successively gives a map of one \(H_i\)
+into the internal graph of \(A\), impossible since a homomorphism
+cannot decrease the target Lagrangian below that of its source
+(push the weights forward).
+\end{proof}
+
+The next step removes one factor at a time. A row may use the apex
+at only one position. We must still separate the labels on every
+pair that will be joined to that row after projection.
+
+\begin{lemma}\label{lem:strip}
+Let \(X\) be a 3-graph, \(P\subseteq V(X)\) a set meeting every edge
+at most once and \(H\in\HH\). Suppose \(f:X\times H\to C\) maps
+only rows in \(P\) to the apex, meaning \(f^{-1}(o)\subseteq
+P\times V(H)\). Then \(X\) maps to a marked cone obtained from
+\(C\) by adding ordinary isolated labels to \(Q\). Exactly the
+rows using \(o\) map to \(o\).
+\end{lemma}
+
+\begin{proof}
+Call a row active if it uses \(o\), and delete the active rows to
+obtain \(X_0\). We first assign labels on \(X_0\).
+The graph \(B=\{123,124,125,345\}\) maps to \(H\) by
+\(\pi(B)=4/9\)~\cite{FPS}. Otherwise blow-ups of \(H\) of proportions
+approaching its optimal weights would be \(B\)-free. Since \(B\) is
+pair-covered we may use these five vertices as columns, with
+\(3,4,5\) called leaf columns.
+
+For each nonisolated row of \(X_0\) take the majority of its three
+leaf labels. To see that this exists, take an edge containing the row
+and use columns \(1,2\) for its other rows. The three leaf labels
+complete one fixed pair. If one is marked, they all agree, by
+condition 1 and the within-block rule. Otherwise there are at most
+two possible labels. For each edge, the three majority labels
+give an edge of \(Q\) or are all the same mark. Indeed if a row
+has constant leaf label, representatives in distinct leaf columns
+exist by Hall's theorem. If none is constant, no leaf label is
+marked, so all product edges of the table on the five columns project
+to edges of \(Q\). In this case the assertion is exactly the
+three-row majority lemma of Chen and Liu~\cite[Lemma 3.4]{CL}.
+Give the isolated rows distinct new ordinary labels.
+
+Consider an edge whose three majority labels are one mark \(A\).
+Each of its three rows takes the label \(A\) on all leaf columns.
+Fix one such column \(w\). For any other column \(v\in V(H)\) take
+\(z\) with \(wvz\in H\). Against the label \(A\) at \(w\), a label
+at \(z\) has a unique possible partner at \(v\), by the matching
+condition or the within-block rule. Holding the row at \(z\) fixed
+and interchanging the other two rows shows that all three entries
+at \(v\) have the same label. This gives a coloring of \(H\) in which
+every edge is monochromatic or projects to \(Q\).
+
+Such a coloring is constant. To recall the argument of
+\cite[Lemma 5.3]{CL}, let the color masses be \(s_j\) and put
+\(S=\sum s_j^3\). The crossing contribution is at least
+\((1-S)\lambda(H)\), since internal contributions are at most
+\(S\lambda(H)\). It is at most \((1-S)\pi(J)\). To see this, substitute in each
+label of \(Q\) a copy of the same \(J\)-free graph, with all crossing
+edges of \(Q\). This is still \(J\)-free by propagation along shared
+pairs. Take the internal densities to \(\pi(J)\) using blow-ups
+and their prescribed masses. Now \(\pi(J)\le1/3\), as the three
+pair neighborhoods on each edge of a \(J\)-free graph are disjoint
+and the second-moment argument of Lemma~\ref{lem:roots} gives
+\(3q^2\le q\). Thus \(S=1\). In particular all entries of our three
+rows have label \(A\).
+
+For each marked label, the subgraph on the rows with that label,
+after discarding its isolated vertices, therefore maps after product
+with \(H\) to the internal graph \(T_A\). Use~\eqref{eq:adm} and
+assign the isolated vertices arbitrarily within their block. This
+gives the required map on \(X_0\).
+
+It remains to check an edge \(zuv\) with active row \(z\). Ordinary
+labels on \(u,v\) cannot agree, since a common old label would occur
+in distinct leaf columns of the two rows and force equal images on a
+product edge. Suppose both majority labels are the same mark \(A\).
+Then all leaf entries of \(u,v\) have label \(A\), and so do those
+of \(z\), by completing the other two leaf columns. Choose a column
+\(j\) with \(f(z,j)=o\), a leaf column \(w\), and \(k\) with
+\(wjk\in H\). At \(k\), both \(u,v\) have labels different from
+\(A\) by the apex edges using \(j,w\). Using \(z\) at \(w\) now shows
+that the entries of \(u,v\) at both \(j,k\) are ordinary.
+
+There is an edge \(u u' u''\) of \(X_0\). If its majority labels
+were all \(A\), we would already have a contradiction. Choose \(w\)
+above so that this edge at column \(w\) has labels \(A,B,C'\) with
+\(AB C'\) an edge of \(Q\).
+This is possible since the two majority sets on the three leaves
+intersect. To simplify the array write \(C_1=C'\).
+The labels in the three rows now have the form
+\[
+ \begin{array}{c|ccc}
+       &w&j&k\\ \hline
+ u     &A&D&E\\
+ u'    &B&P&S\\
+ u''   &C_1&R&T
+ \end{array}
+\]
+where \(B,C_1,D,E\) are ordinary. The six transversals require
+\[
+ APT,\quad ARS,\quad DBT,\quad DC_1S,\quad EBR,\quad EC_1P.
+\]
+The last four are ordinary crossing triples in the sense that all
+their labels must be distinct. In particular \(D,E\) avoid \(B,C_1\).
+None of \(P,R,S,T\) is \(A\), by uniqueness on \(AB,AC_1\), so the
+first two triples are edges of \(Q\). Thus \(P,R,S,T\) are ordinary
+and avoid \(B,C_1\), by uniqueness on \(BC_1\) in the last four
+triples.
+
+Let \(h\) count the distinct pairs \(PT,RS\), and \(l\) the
+distinct elements of \(\{D,E\}\) outside their union. The pairs
+are identical or disjoint. The array uses \(3+2h+l\) labels. The
+last four triples give at least \(h+l\) distinct edges, as follows.
+They split into two disjoint groups according to \(B,C_1\), giving
+at least two. When \(l=2\), all four differ. When \(h=2,l=1\),
+the two edges through \(B\) differ because \(T\ne R\) and at least
+one of \(D,E\) lies outside the pairs. Including \(ABC_1\) and the
+\(h\) edges at \(A\) gives at least \(1+2h+l\) edges, contrary to
+condition 3. This proves separation, completing the proof.
+\end{proof}
+
+\begin{theorem}\label{thm:exact}
+If \(C\) is a marked cone as above and \(\lambda(C)>4/9\), then
+\(\lambda(C)\) is the Turán density of a single finite 3-graph.
+\end{theorem}
+
+\begin{proof}
+Put \(d=\lambda(C)\). First pass to a minimal optimal support in
+\(C\), keeping the same notation. To see that the apex survives, write
+\(s_j\) for the block masses and put \(S=\sum s_j^3\). The base
+contributes at most \((1-S)\pi(J)+4S/9\) at total mass one, by the
+substitution argument above. Empty blocks can be discarded. Admissibility passes
+to the remaining induced graphs by definition.
+
+For a minimal support \(C\), Pikhurko's finite pattern
+theorem~\cite[Theorem 3, equations (5)--(6) and Section 3.4]{Pik}
+applied to the simple pattern \(C\) without recursion gives a
+constant \(m_0\) such that every graph \(G\) with \(\lambda(G)>d\)
+contains a subgraph on at most \(m_0\) vertices not mapping to \(C\).
+Indeed, every sufficiently large blow-up of \(G\) with proportions
+close enough to optimal has density above the extremal threshold for
+the finite family of graphs not embeddable into a blow-up of \(C\).
+Project the resulting obstruction back to \(G\), keeping its image.
+
+For each \(G\) of value above \(d\), replace \(G\) by a minimal
+support \(H\subseteq G\). Take the bounded obstruction \(W\)
+just obtained in \(H\). Include also a bounded set supporting a
+member \(K\) of \(\HH\). To obtain it, draw \(m\) independent
+vertices at the optimal weights, with \(m\) fixed so large that
+\(d(m-1)(m-2)/m^2>4/9\). The expected value at uniform weights on
+the sample positions exceeds \(4/9\). Push a good weighting to its
+image and take a minimal support there. In addition, for each vertex
+\(w\) of \(W\), include the ends of at most three pairs of \(L_w\)
+with no common vertex. One pair and a pair missing each of its ends
+suffice. Call the union \(S\). Retain the induced graph on \(S\)
+and add a witness to every uncovered pair of \(S\) from \(H\).
+The resulting subgraph \(G'\) has bounded order depending only on
+\(C,d\).
+
+Take one representative, with the indicated sets, of each of the
+finitely many isomorphism types so obtained, and let \(F\) be their
+product. Every graph of value above \(d\) receives \(F\) by projection.
+Suppose \(F\to C\). On the product of the \(K_i\), Lemma~\ref{lem:apex}
+gives a full slice sent to the apex, say in coordinate one.
+The slice locates the fiber
+even on \(S_1\times\prod_{i>1}V(K_i)\), since any tuple there
+outside that fiber differs
+everywhere from a point of the slice and has a common completion with
+it in the full product, by the added pair witnesses.
+
+Apply Lemma~\ref{lem:strip} to remove \(K_i\) for \(i>1\) one by
+one, using as \(P\) the indicated fiber in the remaining product.
+It meets each edge at most once, and adding isolated labels preserves
+the three conditions. The final map on \(S_1\) takes at most one
+vertex to the apex. Every vertex of \(W_1\) off the apex lies in an
+edge avoiding it by the three chosen pairs, so its image cannot be
+a new isolated label. Thus \(W_1\) maps into \(C\), a contradiction.
+
+Since \(F\) does not map to \(C\), the blow-ups of \(C\) give
+\(\pi(F)\ge d\). Conversely any \(F\)-free graph has value at most
+\(d\), so uniform weights give \(\pi(F)\le d\) in the limit.
+\end{proof}
+
+\section{Chains with a choice of distinguished vertex}
+
+The internal graphs in our construction are chains. Start at the
+bottom with one distinguished vertex. A step adds \(x,y\) above a
+chain \(T'\) with distinguished vertex \(a\). Retain its edges and add
+\begin{equation}\label{eq:chain}
+ xyv\quad(v\in T'),\qquad x a v\quad(v\in T'-a).
+\end{equation}
+Distinguish either \(x\) or \(y\) in the new graph, calling the step
+\(X\) or \(Y\), respectively. Read a word from the top down, so
+that its first letter prescribes the last addition. We use the
+recurrence of Davis~\cite[Section 1]{Davis}, who takes steps of type
+\(Y\) between two end constructions in a proof of a non-jump below
+\(1/3\). Allowing both choices makes it possible to vary the value
+at indefinitely many places while preserving the following rule.
+
+\begin{lemma}\label{lem:chain}
+For every chain and every nonempty induced subgraph \(T\) of the
+chain, \(F\times H\to T\) implies \(F\to T\) for \(H\in\HH\).
+\end{lemma}
+
+\begin{proof}
+Order the chain from the top down, the distinguished vertex of
+each step first among the two vertices of that step. In each row
+of the given map choose the first vertex occurring at least twice.
+When there is none, choose the last vertex occurring in the row.
+Thus the choices always remain in \(T\).
+
+Take any three rows corresponding to an edge of \(F\). Entries of
+different rows at different positions are distinct, by pair coverage
+of \(H\). Consider the highest step used anywhere in the three rows
+and use the notation of~\eqref{eq:chain} for that step. Some entry
+must be \(x\), since every product triple using \(y\) needs \(x\).
+The possible pairs against \(x\) are exactly those in different
+classes of
+\begin{equation}\label{eq:parts}
+ \{y\},\quad\{a\},\quad T'-a.
+\end{equation}
+
+First suppose \(x\) occurs at least twice in one row. Only that row
+can use \(x\), so it never uses \(y\) and chooses \(x\).
+If \(y\) occurs at least twice in another row, that row chooses
+\(y\) and the third chooses a vertex of \(T'\), as required.
+Otherwise \(y\) occurs at most at a single position \(v\), possibly
+in two rows. If present, it forces \(x\) at every position except
+possibly \(v\) in the first row, again by pair coverage. On the
+shadow of \(H-v\), the other two rows must therefore take opposite
+classes \(\{a\},T'-a\) at adjacent positions in both orders.
+They are constant in these two classes, one of each. Indeed on a
+triangle this follows by comparing two neighbors of the same position,
+and every shadow edge is in a triangle, with the shadow connected.
+Thus one chooses \(a\) and the other a vertex of \(T'-a\).
+If \(y\) never occurs, take a position of \(x\). On every edge of
+its link the remaining rows use opposite classes in both orders.
+One of them uses \(a\) at least twice, since otherwise all uses of
+\(a\) are at a single position, which would meet every link edge.
+The other row avoids \(a\). This finishes the first case.
+
+Now \(x\) occurs at just one position \(v\), possibly in more than
+one row. No row uses \(y\). At \(v\) it would need another position
+with \(x\), and away from \(v\) it would lie on an edge of \(H-v\).
+Against an occurrence of \(x\) the remaining two rows use opposite
+classes \(\{a\},T'-a\) on the link at \(v\). As above one uses
+\(a\) at least twice and the other avoids it. The former uses \(a\)
+everywhere off \(v\), since there is no isolated vertex of the link.
+Call this the middle row. Both of the other rows avoid \(a\)
+entirely, and the middle row chooses \(a\). The two other rows use
+only \(T'-a\) off \(v\), and must supply a pair in the link of \(a\)
+in \(T'\) on every shadow edge of \(H-v\), in both orders.
+
+Write \(x',y'\) for the top step of \(T'\), which exists because
+\(H-v\) has an edge. If \(a=y'\), that link is a star at \(x'\), so
+as above one row uses \(x'\) everywhere off \(v\), the other uses
+only deeper vertices there. The rule makes the required choices.
+If \(a=x'\), let \(a'\) be the next distinguished vertex. The link
+has the three classes in~\eqref{eq:parts} one step down. If \(y'\)
+is unused off \(v\), the same two-class argument applies, now with
+\(a'\) as the singleton. If \(y'\) occurs off \(v\), use its position
+in a link edge at \(v\), putting the middle row at \(v\). The third
+entry is in \(T'-a\), so the middle entry must be \(x'\). Indeed a triple
+with \(y'\) and two vertices of \(T'\) needs \(x'\), and a triple
+using the higher \(x\) would require \(y\) or \(a\) in one of the
+other two positions. Thus the middle row is constant. The two other
+rows now take different link classes at every pair of distinct
+positions off \(v\), by pair coverage of \(H\). If either singleton
+class occurs twice in one row, it is avoided entirely in the other,
+and the rule prefers a repeated singleton to the remaining class.
+Otherwise the two singleton classes occur at at most two positions
+in total. At least two other positions off \(v\) remain, since
+\(|H|\ge5\), giving a forbidden pair in the third class. In all
+these arguments the entry at \(v\) of a row using \(x\) there cannot
+affect the choice, and a row using a singleton only at \(v\) prefers
+its deeper entries. This proves the rule.
+\end{proof}
+
+\section{A nested set of chain values}\label{sec:nested}
+
+For a word \(w\), we now use the unnormalized edge sum \(P=p/6\)
+of its chain. Let \(d\) be the mass of its distinguished vertex,
+\(h(d)=d(1-d)\), and put
+\[
+ V_w(k)=\max(P+k h(d)).
+\]
+The linear parameter \(k\) measures the effect of the preceding
+step after the remaining mass has been normalized to one. Write
+\(x,y,t\) for the masses of the first two vertices and of the
+remaining chain. At the first step \(d=x\) for \(X\) and \(d=y\)
+for \(Y\). For \(w=Aw'\) we have
+\begin{equation}\label{eq:bellman}
+ V_w(k)=\max_{x+y+t=1}
+ \{k h(d)+xyt+t^3 V_{w'}(x/t)\}.
+\end{equation}
+All masses are nonnegative. At \(t=0\) take the last term to be
+zero. In fact the two terms from the new edges are \(xyt\) and
+\(xt^2h(u)\) if \(u\) is the normalized distinguished mass in \(w'\).
+
+An infinite sequence of choices can lose its influence if an
+optimum puts all its mass below a particular step. We start with
+two consecutive \(X\)'s after the first letter. Their contribution
+forces a positive fraction of the mass through the beginning of the
+chain. Thereafter we separate successive \(X\)'s. To compare two
+possible continuations far down a chain we need control of the
+product of the successive tail fractions, including changes in the
+earlier maximizing weights.
+
+\begin{lemma}\label{lem:control}
+Use the interval \(I=[1/2,2]\). The following assertions hold.
+\begin{enumerate}
+\item For a word \(YXXYw\) with no consecutive \(X\)'s in \(Yw\),
+the maximum at \(k=0\) is strictly between \(0.0578\) and
+\(7/120\). At any maximum the first \(t\) is greater than \(4/5\)
+and the next parameter \(x/t\) lies in \((1/10,1/5)\).
+For the following step the tail fraction exceeds \(0.32\)
+and the output parameter belongs to the interior of \(I\).
+\item For any nonempty word \(w\) with no consecutive \(X\)'s
+and \(k\in I\), \(V_w\) is twice continuously differentiable,
+with
+\[
+ 0.23\le V'_w\le 1/4,\qquad 0\le V''_w\le 0.06.
+\]
+If the word has at least two letters, the maximizing \((d,t)\)
+is unique, \(0.24<t<1/2\), and \(r_w(k)=x/t\) lies in the
+interior of \(I\). Both \(t_w(k)=t\) and \(r_w(k)\) are
+uniformly Lipschitz, with \(|r'_w(k)|\le0.95\).
+\item Under the hypotheses of part 2, a word starting with \(X\)
+of length at least two has value at least \(0.002\) greater
+than any such word starting with \(Y\), at the same \(k\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Here and in the appendix decimals denote rationals. We give the
+localization inequalities first. Their short finite checks, including
+all subdivisions, are specified in Appendix~\ref{sec:arith}.
+For \(Aw'\) with \(|w'|\ge1\) the following rows give open bounds on
+every maximum. The first row uses \(Aw'=XXYw\) as in part 1, the
+other two rows use words without consecutive \(X\)'s.
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+\(A\)& \(k\)& \(d\)& \(t\)& \(r=x/t\)\\ \hline
+\(X\)& \([.1,.2]\)& \((.25,.47)\)& \((.32,.62)\)& \((.5,2)\)\\
+\(X\)& \(I\)& \((.38,.52)\)& \((.305,.5)\)& \((.75,1.6)\)\\
+\(Y\)& \(I\)& \((.38,.52)\)& \((.24,.38)\)& \((.55,1.1)\)\\ \hline
+\end{tabular}
+\end{center}
+In each row \(x,y,t\) are positive. The appendix also proves
+\(V_w(0)\le.05765\) for words without consecutive \(X\)'s, the
+top-step estimates in part 1 and the separation in part 3.
+
+We prove part 2 by induction. For one letter maximize
+\(d(1-d)^2/4+kh(d)\), since the other two masses split equally.
+The second derivative is \(3d/2-1-2k\), and the maximizer is in
+\((.4,.5)\) by the derivative signs. Differentiation at the
+maximum gives \(V'_w=h(d)\) and
+\(V''_w=(1-2d)^2/(1+2k-3d/2)\), as required.
+
+For two or more letters restrict to the closed box of the
+appropriate row in the table intersected with the feasible
+triangle and the indicated closed ratio bounds. This is convex,
+since ratio bounds are linear inequalities in \(d,t\).
+At an arbitrary point in this region write
+\[
+ H=V'_{w'}(r),\qquad p=V_{w'}(r)-rH,\qquad m=V''_{w'}(r).
+\]
+Then \(.23\le H\le.25\), \(0\le m\le.06\) and
+\(1/32\le p\le.058\). Indeed a distinguished mass \(1/2\) and
+two other masses \(1/4\) on the first edge give the lower test
+\(V_{w'}(r)\ge r/4+1/32\), while \(p\) is the internal value at
+a maximum. Here one can take any maximizing weighting since
+differentiability identifies its slope.
+
+Freezing \(p,H\), the maximand is
+\begin{equation}\label{eq:frozen}
+ (k+t)h(d)+t^2(a-bd)+ct^3,\quad
+ (a,b,c)=
+ \begin{cases}
+ (0,1-H,p)&(X),\\
+ (H,1+H,p-H)&(Y).
+ \end{cases}
+\end{equation}
+Its gradient is the true gradient. The negative Hessian of the
+true maximand is
+\begin{equation}\label{eq:hess}
+ D=\begin{pmatrix}
+ 2(k+t)&B\\ B&C
+ \end{pmatrix}-tm\,g g^{\mathsf T},
+ \quad B=2bt-1+2d,\quad C=2(bd-a)-6ct,
+\end{equation}
+where \(g=(1,-r)^{\mathsf T}\) for \(X\) and
+\(g=(-1,-1-r)^{\mathsf T}\) for \(Y\).
+This follows by differentiating \(t^3 V_{w'}(x/t)\), using
+\(t\nabla r=g\). Appendix~\ref{sec:arith} verifies positive
+definiteness, with determinant greater than \(1/10\), uniformly on
+the indicated regions. Thus the maximum is unique. By the implicit
+function theorem it depends smoothly to first order on \(k\),
+and \(V'_w=h(d)\). The critical equation gives
+\[
+ 1-2d=bt^2/(k+t).
+\]
+Writing \(e_1=(1,0)^{\mathsf T}\), we obtain
+\begin{align*}
+ (d',t')^{\mathsf T}&=(1-2d)D^{-1}e_1,\\
+ V''_w&=(1-2d)^2(D^{-1})_{11},\\
+ r'_w&=\frac{(1-2d)(g_1 C-g_2 B)}{t\det D}.
+\end{align*}
+The last numerator uses cancellation of the rank-one correction.
+The bounds on these expressions in the appendix prove the induction,
+including a uniform bound on \(t'\).
+\end{proof}
+
+Consider now the words
+\begin{equation}\label{eq:words}
+ YXXY\, A_1Y\, A_2Y\,\cdots\,A_jY,
+ \qquad A_i\in\{Y,X\}.
+\end{equation}
+For each infinite sequence take the limit of the normalized values
+\(6V_w(0)\) of these truncations. We call a closed interval
+a hull of a prefix if its endpoints are the infimum and supremum
+of the limits extending that prefix.
+
+\begin{proposition}\label{prop:thick}
+The limits exist and form a compact set \(K\subset(0,7/20]\).
+Each prefix hull has positive length. Its two child hulls contain
+the respective endpoints and each has length at least \(\eta\)
+times the length of its parent, for a fixed \(\eta>0\).
+The lengths tend to zero uniformly with the length of the prefix.
+All chains in~\eqref{eq:words} are admissible.
+\end{proposition}
+
+\begin{proof}
+At each step of a maximizing weighting with positive remaining mass
+the normalized suffix must be optimal for its parameter. Replacing
+the suffix at that point, with the same mass \(m\), changes the best
+value with the preceding weights fixed by precisely \(m^3\) times
+the difference of the two conditional values. In particular if the
+two words share the first \(j\) choices and both continue, comparison
+in both directions gives a bound \(O(2^{-6j})\), since all tail
+fractions after the first two are below \(1/2\) up to the first
+unshared step. The same comparison applies if one word ends there
+by cutting just before its final \(Y\), losing at most a constant
+factor. This proves convergence and continuity on the compact binary
+sequence space. Part 3 of Lemma~\ref{lem:control} gives strict order
+at a first differing choice, with \(Y<X\). For a fixed prefix the
+mass reaching this position is bounded below by part 1 and the
+positive lower bound in part 2. Thus strict order passes to the
+limit and gives the endpoint assertion.
+
+We prove that the ratios in the proposition are uniform. For two
+suffix words in part 2 sharing the first \(l\) letters and both
+continuing after them, the comparison just used gives
+\[
+ \|V_w-V_{\widetilde w}\|_{\infty,I}\le C_0 8^{-l}.
+\]
+For \(l\ge1\), their maximizing pairs at any common \(k\in I\)
+differ by at most \(C_1 8^{-(l-1)/2}\). Indeed both are in the
+same convex region of the table. There the objectives differ by at
+most \(C_0 8^{-(l-1)}\) by applying the bound to the next suffix.
+The negative Hessian has uniformly bounded entries and determinant
+bounded below, so integration along the segment gives a uniform
+quadratic loss from the maximum. This also bounds the difference
+of the output ratios, since \(t\) stays away from zero.
+
+Compare any two optimal paths down the same prefix, allowing
+different later words and different maximizing choices at the top.
+At the third step their parameters in \(I\) differ by at most
+\(3/2\). If \(l\) common letters remain before the cut, their
+current parameter difference \(\Delta\) satisfies
+\[
+ \Delta_{\rm next}\le .95\Delta+C_2 8^{-(l-1)/2},
+ \qquad
+ |\log t-\log\widetilde t|\le C_3\Delta+C_3 8^{-(l-1)/2}.
+\]
+Here we first change the input parameter at a fixed word and then
+change the word at a fixed input. Summing the first inequality
+bounds the sum of all parameter differences by an absolute constant.
+The second then bounds the logarithm of the ratio of the masses at
+the cut. The first two tail fractions have bounded ratio as well.
+
+Consequently all masses reaching the next choice after a prefix
+are within a fixed factor of one another. Taking one such mass
+\(m\), the length of the parent hull is at most \(C_4m^3\).
+The next two steps leave at least \(0.24^2\) of this mass, up to
+the fixed factor. Comparing words in either child that differ at
+the following choice, using the optimizing path of the lesser
+word, gives a lower bound \(c_4m^3\) by the uniform separation in
+part 3. These comparisons hold for arbitrarily long truncations,
+proving the asserted ratio. Finally Lemma~\ref{lem:chain} and
+the bound on the normalized value give admissibility, since
+induced subgraphs have no larger value.
+\end{proof}
+
+\section{Local control of the cone polynomial}
+
+For a marked 3-graph \(Q\), a parameter vector
+\(\theta\in[0,7/20]^M\), apex mass \(a\) and block masses \(x_i\)
+of sum \(z=1-a\), put
+\begin{equation}\label{eq:val}
+ D_Q(\theta)=\max_{a,x}
+ \left\{3a(z^2-\sigma)+6\sum_{ijk\in Q}x_ix_jx_k+
+                 \sum_{i\in M}\theta_i x_i^3\right\},
+ \qquad \sigma=\sum_i x_i^2 .
+\end{equation}
+In differentiating this polynomial we take \(z=\sum_i x_i\).
+For the internal graph values \(\theta_i=\lambda(T_i)\) this is
+exactly \(\lambda(C)\), by optimizing within the blocks. The
+last term is the gain we will use to move between consecutive values
+of an edge-deletion sequence. We first show that it cannot by itself
+produce an unwanted maximum on a small support.
+
+Call a 3-graph sparse if every set of \(s\ge2\) vertices spans at
+most \(s-2\) edges.
+\begin{lemma}\label{lem:sparse}
+If \(Q\) is sparse and satisfies condition 1 of Section 3, then
+\(D_Q(\theta)\le4/9\).
+\end{lemma}
+
+\begin{proof}
+We refine the argument of Liu and Mubayi~\cite[Section 3]{LM}.
+On a probability vector \(w\) on the base put
+\[
+ \rho=\sum_i w_i^2,\qquad
+ q=\sum_{ijk\in Q}w_iw_jw_k+\frac16\sum_{i\in M}\theta_i w_i^3.
+\]
+It suffices to show \(q\le \tau(\rho)\), where
+\[
+ \tau(\rho)=
+ \begin{cases}
+ (1-\rho)(1-\sqrt{1-\rho})/2&(\rho\le5/9),\\
+ 2/27&(\rho\ge5/9).
+ \end{cases}
+\]
+Indeed this is the threshold for
+\(3(1-z)z^2(1-\rho)+6z^3 q\le4/9\) for every \(z\in[0,1]\),
+by minimizing the bound on \(q\) over \(z>0\).
+
+Two useful bounds are
+\begin{equation}\label{eq:twoq}
+ q\le 7/120,\qquad q\le1/27+(7/120)\rho^{3/2}.
+\end{equation}
+To maximize \(q\), two vertices in no common edge in the support
+can be combined at one of them by convexity along the transfer.
+Hence a minimal maximizing support of size \(n\ge2\) is pair-covered,
+so \(\binom n2\le3(n-2)\). Four vertices with at most two edges
+are not pair-covered, leaving just a single edge or a single vertex.
+On that edge use \(24uvw+u^3+v^3+w^3\le1\) at \(u+v+w=1\)
+by AM--GM on the six terms of type \(u^2v\). This proves the first
+bound. The same reduction without the cube terms gives the second.
+For \(\rho\ge.32\) use \(\tau(.32)>7/120\) and monotonicity.
+On \([.21,.32]\) the second bound lies below \(\tau\) at the left
+endpoint, and its derivative is less than \(.05\) whereas
+\(\tau'>.11\).
+
+If the claim fails, maximize \(q-\tau(\rho)\) on \(\rho\le.21\)
+and restrict to its positive support of size \(n\). We have
+\(\rho<.21\). There is a mark on the support by the unmarked bound
+of Liu and Mubayi~\cite[Proposition 3.3]{LM}. Put \(s=\sqrt{1-\rho}\),
+\(B=(3s-2)/4=\tau'(\rho)\), \(A=3\tau(\rho)-2B\rho
+=(1-s)(2-s)/2\). With \(\theta_i=0\) off \(M\), the multiplier
+equations give
+\begin{equation}\label{eq:stationlocal}
+ L_i+\tfrac12\theta_i w_i^2=3q-2B\rho+2B w_i>A+2B w_i,
+ \qquad L_i=\sum_{jk:ijk\in Q}w_jw_k .
+\end{equation}
+All links on the support are nonempty since \(2B>7/40\).
+For the induced pair codegrees \(m_{ij}\) this yields
+\[
+ \sum_{i<j}m_{ij}^2\le 6(n-2)-3.
+\]
+Indeed \(m_{ij}^2\le2m_{ij}\) and an edge through a mark
+saves one unit on each pair. Also \(\sum w_i^4\ge\rho^3\) by
+Jensen with weights \(w_i\). Summing~\eqref{eq:stationlocal}
+and applying Cauchy--Schwarz now gives
+\[
+ nA+2B-\tfrac7{40}\rho
+ < \sum_{i<j}m_{ij}w_iw_j
+ \le \rho s\sqrt{3(n-5/2)} .
+\]
+Completing the square in the square root would imply
+\[
+ \tfrac52 A+2B-\tfrac7{40}\rho<\frac{3\rho^2s^2}{4A}.
+\]
+For \(v=1-s\in(0,.12)\), the left side is
+\(1/2-3v/5+57v^2/40\), decreasing, and the right side is
+\(3v(2-v)^2(1-v)^2/(2(1+v))\), increasing by logarithmic
+differentiation. At \(.12\) the left side is larger by more than
+\(.008\), the required contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:spread}
+Suppose \(Q\) satisfies condition 1, is sparse on all sets of size
+at most \(100\), and
+\[
+ |Q[S]|\le |S|^2/100\qquad (100\le |S|\le\delta n)
+\]
+for a constant \(\delta>0\). If \(D=D_Q(\theta)>4/9\), then at
+every optimum
+\[
+ z=2/3+O_\delta(1/n),\quad \sigma=O_\delta(1/n),\quad
+ \max_i x_i=O_\delta(1/n).
+\]
+\end{lemma}
+
+\begin{proof}
+The apex mass is positive. Indeed \(Q\) is \(J\)-free, and the
+substitution bound in Section 3 gives
+\(6\sum_{ijk\in Q}x_ix_jx_k\le(1-\sum_i x_i^3)/3\) at \(z=1\).
+The whole expression there is at most \(7/20\).
+Let \(S\) be the positive base support and \(s=|S|\). By
+Lemma~\ref{lem:sparse}, \(s>100\). As in
+\cite[Lemma 4.2]{CL}, differentiating at the apex and on \(S\) gives
+\begin{align}
+ D&=z^2-\sigma,\qquad
+ L_i+\tfrac12\theta_i x_i^2=A+a x_i
+ \quad(i\in S),\label{eq:station}\\
+ A&=D/2-az=\sigma/4+
+ \tfrac34\big((z-2/3)^2+D-4/9\big)>\sigma/4,\label{eq:A}
+\end{align}
+where \(L_i\) uses \(x\) in place of \(w\).
+Consequently
+\[
+ (s/4-7/40)\sigma<\sum_{i\in S}L_i
+ \le \sqrt{3|Q[S]|}\,\sigma
+\]
+by the codegree bound and Cauchy--Schwarz. This forces \(s>\delta n\).
+Also \(\sum L_i\le z^2-\sigma\le1\), so \(A=O_\delta(1/n)\)
+by summing~\eqref{eq:station}. Equations~\eqref{eq:station}
+and~\eqref{eq:A} give the estimates for \(\sigma,D-4/9\) and
+then \(z-2/3\). Finally \(L_i\le\sigma\) since every vertex in
+each link has degree at most two. Now \((a-7/40)x_i\le L_i\)
+gives the last estimate for large \(n\).
+\end{proof}
+
+\section{A sequence of bases with large marked links}
+
+We require a nearly uniform distribution of triples even after
+deleting many of them. The two partial Steiner systems below play
+the role of the two systems in~\cite[Lemma 4.1]{CL}. The additional
+vertices support matchings which we protect throughout deletion.
+
+\begin{lemma}\label{lem:bases}
+For all sufficiently large even \(n\) there are \(n\) ordinary
+vertices, a marked set \(M\) of size \((1+o(1))\sqrt n\) and an
+increasing sequence \(Q_0,\ldots,Q_N\) on these vertices with
+the following properties.
+\begin{enumerate}
+\item Each \(Q_j\) satisfies conditions 1--3 of Section 3 and the
+hypotheses of Lemma~\ref{lem:spread} with a fixed \(\delta>0\).
+\item Edges meeting the marks stay fixed. Each mark has a matching
+on the ordinary vertices covering \(n-o(n)\) of them as its link,
+uniformly over the marks.
+\item There are exactly \(j\) ordinary edges in \(Q_j\), with
+\(6N/n^2=9/5+o(1)\). For ordinary vertex subsets \(U,V,W\),
+the number of ordered ordinary edges in \(U\times V\times W\) is
+\begin{equation}\label{eq:cuts}
+ 6j\,\frac{|U||V||W|}{n^3}+o(n^2)
+\end{equation}
+uniformly over the three sets and the index.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Run two independent triangle removal processes on the complete graph
+on the ordinary vertices, each for \(\lfloor .9n^2/6\rfloor\)
+steps, choosing uniformly from the triangles present and removing
+their three pairs. Record the chosen triples in order, one process
+after the other. Stop a process early if fewer than \(n^3/10000\)
+triangles remain. By Bohman, Frieze and Lubetzky~\cite[Theorem 2]{BFL},
+with probability tending to one there is no early stop and at all
+steps of either process every pair has
+\(p^2n+o(n)\) common neighbors in the remaining graph,
+where \(p=1-6i/n^2\) after \(i\) steps.
+
+We include details of the uniformity consequence. Let \(A\) be
+the remaining adjacency matrix and \(J_n\) the all-ones matrix.
+The common-neighbor estimate and the deterministic edge count give
+\(\sum_v(\deg v-pn)^2=o(n^3)\) by summing the entries of \(A^2\).
+For every indicator vector \(b\), expanding the squared norm gives
+\(\|(A-pJ_n)b\|_2^2=o(n^3)\) uniformly. The off-diagonal entries of
+\(A^2\) are \(p^2n+o(n)\), the diagonal contributes \(O(n^2)\),
+and \(\sum_{v\in\supp b}\deg v=pn|\supp b|+o(n^2)\).
+Thus the discrepancy on any rectangle is \(o(n^2)\).
+Replacing the three adjacency factors of the ordered triangle count
+one at a time by \(p\) costs \(o(n^3)\) on every box, since fixing
+the third vertex leaves a rectangle for each replaced factor, up
+to a constant multiplier. Hence the conditional expectation of the
+number of ordered versions of the next triple in \(U\times V\times W\)
+is \(6|U||V||W|/n^3+o(1)\) throughout these trajectories.
+For each box subtract the actual conditional expectations, with
+zero increments after an early stop. The martingale differences
+are bounded by six. Azuma's inequality with error \(n^{7/4}\)
+and a union bound over all \(8^n\) boxes and all prefixes give
+\eqref{eq:cuts} for the recorded list with probability tending to
+one. This argument applies to overlapping sets as well.
+
+Independently give each of \(\lfloor\sqrt n\rfloor\) marks a
+uniform random perfect matching, recording one marked edge per
+matched pair. For any fixed collection of \(f\) distinct triples,
+the probability all occur is at most \((C/n)^f\) with an absolute
+\(C\), also when \(f\) grows. For the ordinary triples assign distinct
+time slots in the two lists and use the stopping bound for each
+conditional probability. For \(b\) prescribed disjoint pairs at
+one mark the probability is
+\[
+ \frac1{(n-1)(n-3)\cdots(n-2b+1)}\le (C/n)^b.
+\]
+This follows by bounding the geometric mean below by the one for
+\(b=n/2\), and using \((n/2)!\ge(n/(2e))^{n/2}\).
+
+Among all \(s\)-sets with \(3\le s\le100\), the expected number
+spanning at least \(s-1\) edges is \(O(n)\) by this bound. Among
+the sets of size \(s\le9\) meeting the marks, the expected number
+spanning at least \(s-2\) edges and containing an ordinary edge
+is \(O(n^{3/2})\), since the mark saves a factor \(n^{1/2}\).
+For \(100\le s\le\delta n\), put \(b=\lceil s^2/100\rceil\).
+The union bound for a set spanning at least \(b\) edges is
+\[
+ \binom{2n}s\binom{\binom s3}b(C/n)^b
+ \le (2en/s)^s(C' s/n)^b .
+\]
+For \(s\ge200\) this is at most \((C''s/n)^s\) for small \(\delta\),
+so the sum tends to zero. For the finitely many \(101\le s<200\)
+use \(b>s\). At \(s=100\) the first small-set deletion suffices.
+
+Delete duplicates in the ordinary lists and delete every ordinary
+triple using a pair in a marked matching. The expected duplicate
+count is \(O(n)\) by independence and the one-triple bound, and
+at most \(O(n^{3/2})\) ordinary triples meet the matched pairs,
+since each pair occurs at most twice. Resolve pairs common to
+two or more matchings by keeping just one occurrence, losing
+\(O(n)\) marked triples in expectation. For every offending set
+in the first small-set count delete all its triples. In the second
+count delete all ordinary triples of the set. This enforces all
+three conditions, with expected losses \(O(n^{3/2})\) ordinary and
+\(O(n)\) marked. We can thus take an outcome with \(o(n^2)\)
+ordinary losses and at most \(n^{9/8}\) marked losses, together
+with the preceding uniform estimates. Discard marks losing more
+than \(n^{3/4}\) pairs, at most \(n^{3/8}\) of them.
+The prefixes of the surviving ordinary list together with all
+surviving marked edges give the assertion, since each prefix
+differs from an original prefix by \(o(n^2)\) triples.
+\end{proof}
+
+\begin{lemma}\label{lem:bulk}
+For the bases of Lemma~\ref{lem:bases}, uniformly over \(j\) and
+\(\theta\in[0,7/20]^M\) with \(D=D_{Q_j}(\theta)>4/9\), put
+\(\kappa=6j/n^2\). Then
+\begin{equation}\label{eq:asym}
+ n(D-4/9)=\frac{8\kappa-12}{27}+o(1).
+\end{equation}
+At every optimum there are absolute constants \(0<c<C\) such that
+\(c/n\le x_i\le C/n\) at each mark for all sufficiently large \(n\).
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:spread} gives the upper bound at all vertices.
+The marked edges and cube terms contribute \(o(1/n)\) since
+there are \(O(n^{3/2})\) such edges. The ordinary contribution,
+by~\eqref{eq:cuts}, is
+\[
+ 6\sum_{ijk\text{ ordinary edge}}x_ix_jx_k
+ =\frac{\kappa}{n}\left(\sum_{i\text{ ordinary}}x_i\right)^3
+       +o(1/n)=\frac{\kappa z^3}{n}+o(1/n).
+\]
+Indeed one can integrate the box estimate over three thresholds
+between \(0\) and \(C/n\). Compare at the same \(z\) with the
+uniform distribution on the ordinary vertices alone. The displayed
+contribution changes by \(o(1/n)\), so optimality gives
+\(\sigma\le z^2/n+o(1/n)\), since \(a\to1/3\).
+Cauchy--Schwarz on the \(n+o(n)\) vertices gives the reverse
+estimate. Hence
+\[
+ \sum_{i\text{ ordinary}}(x_i-z/n)^2=o(1/n),\qquad
+ n\sigma=4/9+o(1).
+\]
+Equation~\eqref{eq:asym} follows by substitution in~\eqref{eq:val},
+using that \(3(1-z)z^2\) has zero derivative at \(2/3\) and
+\(z-2/3=O(1/n)\).
+
+On any marked matching the uniform estimate and Cauchy--Schwarz
+give \(L_i=z^2/(2n)+o(1/n)\). For example the errors linear in
+\(x_j-z/n\) sum in absolute value to \(o(1/n)\) after multiplication
+by \(z/n\), and the quadratic errors are bounded by the sum of
+squares. From~\eqref{eq:A} we have
+\[
+ nA=(2\kappa-2)/9+o(1),\qquad n(L_i-A)=(4-2\kappa)/9+o(1).
+\]
+The second expression is bounded away from zero since
+\(\kappa\le9/5+o(1)\). A zero coordinate must have \(L_i\le A\)
+by the one-sided derivative test against the apex. Thus every mark
+has positive weight, and~\eqref{eq:station} gives the lower bound.
+\end{proof}
+
+\section{Filling the interval}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \([u,v]\) be the hull of the compact set \(K\) in
+Proposition~\ref{prop:thick}. In particular \(u<v\).
+For each sufficiently large even \(n\) choose the bases of
+Lemma~\ref{lem:bases}. We will cover the whole interval
+\[
+ \left[\frac49+\frac1{40n},\ \frac49+\frac1{20n}\right].
+\]
+Write \(D_j=D_{Q_j}\) and use boldface for constant parameter
+vectors. By~\eqref{eq:asym}, \(D_0(\mathbf u)\le4/9\), since a
+larger value would have a negative leading excess. At the other
+end, the uniform test on the ordinary vertices with \(z=2/3\)
+gives
+\[
+ D_N(\mathbf u)\ge
+ \frac49+\frac{8(9/5)-12+o(1)}{27n}>\frac49+\frac1{20n}.
+\]
+Fix a desired value \(\xi\) in the displayed interval and take the
+last \(j\) with \(D_j(\mathbf u)\le \xi\). Testing \(Q_j\) at an
+optimum for the next base loses at most \(O(n^{-3})\) by
+Lemma~\ref{lem:spread}, since the two differ by one edge. Thus
+\[
+ 4/9<D_j(\mathbf u)\le\xi\le D_j(\mathbf u)+O(n^{-3}).
+\]
+For any \(\theta\le\theta'\) coordinatewise in \([u,v]^M\),
+testing each optimum in the other polynomial and using
+Lemma~\ref{lem:bulk} gives
+\begin{equation}\label{eq:two-sided}
+ \frac{c^3}{n^3}\sum_{i\in M}(\theta'_i-\theta_i)
+ \le D_j(\theta')-D_j(\theta)
+ \le\frac{C^3}{n^3}\sum_{i\in M}(\theta'_i-\theta_i).
+\end{equation}
+In particular \(D_j(\mathbf v)\ge \xi\) for large \(n\).
+
+We explain why the parameters can all be taken in \(K\).
+Start with one copy of \([u,v]\) in each coordinate and maintain
+a product of prefix hulls whose least and greatest corners bracket
+\(\xi\) in value. Split a longest coordinate, of length \(b\),
+into its two child hulls. Every other coordinate has length at
+least \(\eta b\), by induction since a longest coordinate was split
+at each earlier step. The loss from moving the split coordinate
+between the two inner endpoints is at most \(C^3 b/n^3\).
+The gain available from the remaining coordinates is at least
+\(c^3(|M|-1)\eta b/n^3\), which is larger for sufficiently large
+\(n\). Thus the two ranges between corner values overlap
+by~\eqref{eq:two-sided}. Retain one bracketing \(\xi\).
+The longest length tends to zero, since there are finitely many
+coordinates and in each one the lengths at depth \(l\) tend
+uniformly to zero. Compactness and continuity give a vector in
+\(K^M\) of value exactly \(\xi\).
+
+Approximate each coordinate by values of the finite chains
+in~\eqref{eq:words}. Each resulting cone has value tending to
+\(\xi>4/9\). Theorem~\ref{thm:exact} realizes every sufficiently
+late value as the density of a single finite 3-graph. Thus
+\(\xi\in\clo\). The displayed intervals overlap for successive
+large even \(n\) and tend to \(4/9\), proving the result.
+\end{proof}
+
+\appendix
+\section{Rational checks for the chain bounds}\label{sec:arith}
+
+This appendix gives a finite certificate for the estimates used in
+Lemma~\ref{lem:control}. The accompanying file
+\texttt{verify\_chain.py} implements the recursions below in integer
+and rational arithmetic. The inequalities, subdivision rule and
+bounds on the number of subdivisions are included here to specify
+the check independently.
+
+\subsection{Bounds on the conditional values}
+
+For a row \(G\) of the table below, the proposed bounds are
+\(V_w(k)-k/4\le G(k)\) at all the listed \(k\)'s. The first row is
+the argument multiplied by \(1000\), the remaining rows are values
+multiplied by \(10^5\).
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+\(1000k\)&0&40&100&175&300&550&900&2000\\ \hline
+\(X\)&5765&5265&5092&4946&4792&4636&4540&4435\\
+\(Y\)&5765&5118&4728&4448&4195&3972&3850&3732\\
+\(XX\)&5765&5375&5178&5018&4852&4686&4580&4470
+\end{tabular}
+\end{center}
+Use the first two bounds for words starting with the indicated letter
+and containing no consecutive \(X\)'s. The third is for an additional
+\(X\) before a word of the first kind.
+Interpolate linearly, extending the bounds constantly to the right.
+This is valid by convexity of \(V_w(k)-k/4\) and its nonpositive
+slopes. The single bottom vertex satisfies all the bounds.
+
+Here are the polynomial tests. For each segment of an input row \(G\),
+including the last unbounded segment, write
+\(G(r)+r/4=\alpha+\beta r\). Substitute \(x=sz\), \(y=1-s\),
+\(t=s(1-z)\) on \(0\le s\le1\), with \(z=r/(1+r)\) in the closed
+interval for that segment, including \(z=1\) on the last segment.
+Set
+\[
+ U_G=xyt+t^2(\alpha t+\beta x).
+\]
+By~\eqref{eq:bellman} the quantity to bound above is
+\(U_G-k(1/2-d)^2\). For each of the eight arguments and eight
+segments check that
+\[
+ G_{\rm out}(k)+k(1/2-d)^2-U_G\ge0
+\]
+for input row, letter and output row given successively by
+\((X,Y,Y)\), \((Y,X,X)\) and \((X,X,XX)\). Since \(G_Y\le G_X\), this proves
+the table by induction.
+
+For the top step of \(YXXYw\), distributing mass in thousandths as
+\[
+ (133,0),\ (313,133),\ (190,68),\ (43,77),\ 43
+\]
+on its four pairs and a single remaining vertex gives
+\(28916179/500000000>.0578\). Check \(U_{XX}<7/120\)
+everywhere and \(U_{XX}<.0578\) unless
+\(t>4/5,\ 10z>1-z,\ 5z<1-z\).
+
+For each line below check that \(U_X-k(1/2-d)^2\) is strictly
+below the specified test value unless the strict region in the
+localization table of Lemma~\ref{lem:control} holds and \(1-s>0\).
+Convert the bounds on \(r\) to linear bounds on \(x\) in terms of
+\(t\). In each comparison use both endpoints of the indicated
+\(k\)-interval on every box being discarded. This suffices by
+affinity in \(k\). The test value at the indicated \(x_*,t_*\) is
+\[
+ x_* (1-x_*-t_*)t_*+x_*t_*^2 H_*+t_*^3p_*
+       -k(1/2-d_*)^2 .
+\]
+\begin{center}
+\begin{tabular}{c|c|cc|cc}
+Letter& \(k\)& \(x_*\)&\(t_*\)&\(H_*\)&\(p_*\)\\ \hline
+\(X\)& \([.1,.2]\)&.35&.50&\(.43\cdot.57\)& \(p_0\)\\
+\(X\)& \([.5,1]\)&.44&.40&\(1/4\)&\(1/32\)\\
+\(X\)& \([1,2]\)&.475&.37&\(1/4\)&\(1/32\)\\
+\(Y\)& \([.5,1]\)&.25&.31&\(1/4\)&\(1/32\)\\
+\(Y\)& \([1,2]\)&.235&.29&\(1/4\)&\(1/32\)
+\end{tabular}
+\end{center}
+Here \(p_0=.43\cdot.16\cdot.41+.43\cdot.41^2/4+.41^3/32\),
+using the next \(X\) and a single edge in the following chain.
+The remaining tests use that single-edge weighting directly.
+For part 3 of the lemma, use the \(X\)-test
+\((x_*,t_*,H_*,p_*)=(.48,.36,1/4,1/32)\), which exceeds
+\(.043\) even at \(k=2\), while \(G_Y<.041\) throughout \(I\).
+
+For precision, each sign check above has the following recursion.
+On its initial rectangle take the coefficients in the product
+Bernstein basis of degree three in both variables after rescaling
+to the unit square. All the polynomials have degree at most three
+in each variable. To obtain the coefficients in one variable from
+values \(a,b,c,d\) at \(0,1/3,2/3,1\), use
+\[
+ (6a,-5a+18b-9c+2d,2a-9b+18c-5d,6d)/6.
+\]
+Apply this in both directions. Accept a box if every inequality
+describing the exceptional open region, when present, has all
+coefficients strictly positive after moving terms to the left.
+Otherwise accept if all the required differences have positive
+coefficients, allowing zero in the non-strict table test.
+This is sufficient as the basis functions are nonnegative and sum
+to one. In all other cases bisect both axes and test the four
+children. In one direction, with coefficients \(a,b,c,d\) and
+\(e=a+3b+3c+d\), the two lists after multiplication by eight are
+\[
+ (8a,4(a+b),2(a+2b+c),e),\quad
+ (e,2(b+2c+d),4(c+d),8d).
+\]
+The three table tests visit respectively \(1236,732,756\) boxes.
+The top tests visit \(196\) in total, the five localization tests
+\(112,224,124,548,272\). The greatest depth is seven with initial
+depth zero.
+
+\subsection{Curvature}
+
+Here are rational bounds for checking~\eqref{eq:hess}.
+Use \(.23\le H\le.25,\ 1/32\le p\le.058\). Divide the closed
+\(d,t\) rectangles in the last two lines of the localization table
+into squares of side \(.005\), giving \(1876\) squares. For each
+\([u,v]\times[l,t_+]\), bound \(b,B,C,|g_2|\) by intervals
+\([b_0,b_1],[B_0,B_1],[C_0,C_1],[r_0,r_1]\) by direct substitution
+of lower and upper endpoints, treating appearances independently.
+For \(Y\) use
+\(C=2(bd-H)+6(H-p)t\), \(|g_2|=(1-d)/t\), and for \(X\)
+use \(|g_2|=d/t\). Put \(e=.06t_+\). It suffices to lower bound
+\(D\) at \(k=.5\) and \(m=.06\), since increasing \(k\) or
+decreasing \(m\) adds a positive semidefinite matrix with the
+other parameters fixed. For the check set
+\[
+ A_*=1+2l-e,\qquad C_*=C_0-er_1^2,\qquad
+ B_*=\begin{cases} B_1+er_1 &(X),\\
+                    B_1-.06l r_0 &(Y).\end{cases}
+\]
+Check \(B_0>0\) and for \(Y\) also \(B_0-er_1>0\). Then check
+\(C_*>0,\ D_*=A_*C_*-B_*^2>1/10\). These give the claimed
+definiteness and determinant bound.
+
+For the derivative tests discard a square if \(u>1/2\) or
+\(1-2v>b_1 t_+^2/(1/2+t_+)\), using the critical equation. Otherwise
+put
+\[
+ \delta=\min\{1-2u,b_1t_+^2/(1/2+t_+)\},\qquad
+ E=\begin{cases}
+ C_1+r_1B_1 &(X),\\
+ \max(C_1-r_0B_0,r_1B_1-C_0)&(Y).
+ \end{cases}
+\]
+The remaining two checks on every retained square are
+\(\delta^2 C_1<.06 D_*\) and \(\delta E<.95lD_*\).
+The formulas in the proof of Lemma~\ref{lem:control} give the
+claimed bounds directly.
+
+\section*{Acknowledgment}
+I asked that the research give priority to explicit open questions
+with a record of successive advances and pursue a complete answer
+where possible. Astra, an AI assistant from OpenAI, selected the
+questions of Chen and Liu, developed the marked cones, the product
+argument and the chain construction, carried out the proofs and
+rational checks, and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{6bp}
+\raggedright
+\bibitem{BFL}
+T. Bohman, A. Frieze, and E. Lubetzky,
+A note on the random greedy triangle-packing algorithm,
+\arxiv{1004.2418v1}.
+
+\bibitem{CL}
+W. Chen and X. Liu, Intervals in the closure of the
+single-hypergraph Turán spectrum,
+\href{https://github.com/xliu2022/single-spectrum-lean}{manuscript and formalization},
+21 October 2026.
+
+\bibitem{Davis}
+C. Davis, A non-jump below one third for triples,
+\href{https://itsdavis.com/solved-conjectures/results/liu-mubayi-nonjump/chain/}{chain construction and proof},
+in \emph{Liu--Mubayi's conjecture on jumps below \(4/9\)}, 2026.
+See also the
+\href{https://itsdavis.com/solved-conjectures/results/liu-mubayi-nonjump/proof/}{interval construction}.
+
+\bibitem{FPS}
+Z. Füredi, O. Pikhurko, and M. Simonovits,
+The Turán density of the hypergraph \(\{abc,ade,bde,cde\}\),
+\emph{Electron. J. Combin.} \textbf{10} (2003), Research Paper 18.
+
+\bibitem{GL}
+D. Greenwell and L. Lovász, Applications of product colouring,
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{25} (1974), 335--340.
+
+\bibitem{LL}
+H. Li and X. Liu, On possible Turán densities under general
+uniformity conditions, \arxiv{2610.07049v2}.
+
+\bibitem{LM}
+X. Liu and D. Mubayi, The number \(4/9\) is a non-jump for
+3-graphs, \arxiv{2605.13567v1}.
+
+\bibitem{Pik}
+O. Pikhurko, On possible Turán densities,
+\emph{Israel J. Math.} \textbf{201} (2014), 415--454,
+\arxiv{1204.4423v3}.
+\end{thebibliography}
+\end{document}
